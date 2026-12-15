@@ -202,7 +202,7 @@ Values below are for the chosen direction (Arcade Pop). The structure would be t
 | border | `#1A1033` | `#F5EFFF` |
 | focus | `#6C2BD9` | `#C6F432` |
 
-Lowest contrast ratios: text-muted on surface-2 is 6.27:1 (light) and 7.50:1 (dark); primary as text is at least 5.65:1; on-primary on primary is 7.03:1 (light) and 7.02:1 (dark); focus on bg is 6.66:1 (light) and 14.69:1 (dark); accent on bg is 3.05:1 (light), for fills and outlines only. Coral and lime are never text.
+Lowest contrast ratios: text-muted on surface-2 is 6.27:1 (light) and 7.50:1 (dark); primary as text is at least 5.65:1; on-primary on primary is 7.03:1 (light) and 7.02:1 (dark); focus on bg is 6.66:1 (light) and 14.69:1 (dark); accent on bg is 3.05:1 (light), for fills and outlines only. Coral and lime are never text. **Coral (`#FA555A`) on surface-2 (`#F6EBD6`) is only about 2.7:1, so coral outlines and other meaningful coral UI parts go on bg or surface only, never on surface-2.**
 
 - Light values sit on `:root`, together with `color-scheme: light`.
 - Dark values apply in two places, and the manual toggle always beats the system setting:
@@ -463,8 +463,8 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 1.2 `reset.css` and `global.css` (base element styles, prose, links, focus ring).
 - [x] 1.3 `tokens.css`: colors for both themes (with the selector scoping from §6.1), type scale, spacing, radius, shadows, motion.
 - [x] 1.4 Check the contrast of every text/background pair and adjust. Remember that coral fails as text on cream (§5). Record the final values in §6.1.
-- [ ] 1.5 Install the fonts through Fontsource, preload the display font, and set the fallback stacks. **Measure the real subset sizes** of Bricolage Grotesque and Inter against the 150 KB font budget (§6.6). If they're over, use axis-limited Fontsource variants (for example weight-only instead of every axis).
-- [ ] 1.6 Build a temporary `/styleguide` page that shows the tokens, type, buttons, and chips. It must be noindexed and removed before launch.
+- [x] 1.5 Install the fonts through Fontsource, preload the display font, and set the fallback stacks. **Measure the real subset sizes** of Bricolage Grotesque and Inter against the 150 KB font budget (§6.6). If they're over, use axis-limited Fontsource variants (for example weight-only instead of every axis).
+- [x] 1.6 Build a temporary `/styleguide` page that shows the tokens, type, buttons, and chips. It must be noindexed and removed before launch (removal is task 8.8). It is also excluded from the sitemap.
 
 ### Phase 2: Site shell
 - [ ] 2.1 `BaseLayout.astro` with the `Seo` component (title, description, OG, canonical) and the `no-js`/`js` class plus theme script.
@@ -599,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.4, 2026-12-15:** Tasks 1.5 and 1.6 done. §6.1 note: coral on surface-2 is only ~2.7:1, so meaningful coral UI parts sit on bg or surface only. **Fonts:** Fontsource variable WOFF2, Latin subset, weight axis only (`latin-wght`), written as our own `@font-face` rules in `src/styles/fonts.css` so only the Latin files reach the build. Measured in `dist`: full-axis files were 131,548 + 72,920 = 204,468 B (about 200 KB, over budget); weight-only files are 41,248 + 48,368 = 89,616 B (about 87.5 KB, within the 150 KB budget). Inter has a metric-matched Arial fallback; Bricolage Grotesque uses a plain fallback stack (its metrics are not set up). The display font is preloaded on `/styleguide` for now; the preload moves to the shared layout in Phase 2. New tokens: `--font-display`, `--font-body`, `--font-mono`, `--rotate-sticker`. Temporary `/styleguide` page added (noindex, filtered out of the sitemap); remove in task 8.8.
 - **v0.3, 2026-12-15:** Tasks 1.2, 1.3 and 1.4 done. Added `--color-on-highlight` (ink text on lime, because light text on lime is only 1.14:1 in dark mode) and focus-ring tokens. Light accent coral lightened from `#FF5A5F` to `#FA555A` so it reaches 3:1 on cream (2.89 to 3.05) for outlines. Final colors recorded in §6.1.
 - **v0.2, 2026-12-13:**
   - **Decisions recorded:** visual direction set to **A. Arcade Pop** (§5, task 1.1 done). Project location decided: `C:\dev\christian-0606.github.io`, outside OneDrive (§7.5, task 0.2 done); §7.2 folder name made consistent. Display name is **Christian Rivas** (no nickname or wordmark), used in `site.ts`, the header wordmark, and 404/Contact copy. Hero tagline and intro stay placeholders; email stays a placeholder.
