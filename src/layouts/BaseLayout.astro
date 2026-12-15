@@ -1,0 +1,44 @@
+---
+import "../styles/global.css";
+import displayFontUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import Seo from "../components/Seo.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description, noindex } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <Seo title={title} description={description} noindex={noindex} />
+    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
+    <!-- Runs before first paint: flags JS as available and applies the saved theme (no flash). -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.className = d.className.replace("no-js", "js");
+        try {
+          var t = localStorage.getItem("theme");
+          if (t === "light" || t === "dark") d.setAttribute("data-theme", t);
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+  </body>
+</html>

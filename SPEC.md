@@ -467,9 +467,9 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 1.6 Build a temporary `/styleguide` page that shows the tokens, type, buttons, and chips. It must be noindexed and removed before launch (removal is task 8.8). It is also excluded from the sitemap.
 
 ### Phase 2: Site shell
-- [ ] 2.1 `BaseLayout.astro` with the `Seo` component (title, description, OG, canonical) and the `no-js`/`js` class plus theme script.
-- [ ] 2.2 No-flash theme script plus `ThemeToggle` (hidden under `.no-js`).
-- [ ] 2.3 `Header` with nav, `aria-current`, and the mobile `<details>` menu, plus `nav.ts` enhancement.
+- [x] 2.1 `BaseLayout.astro` with the `Seo` component (title, description, OG, canonical) and the `no-js`/`js` class plus theme script.
+- [x] 2.2 No-flash theme script plus `ThemeToggle` (hidden under `.no-js`).
+- [x] 2.3 `Header` with nav, `aria-current`, and the mobile `<details>` menu, plus `nav.ts` enhancement.
 - [ ] 2.4 `Footer` with `SocialLinks`.
 - [ ] 2.5 Skip link and landmark check.
 - [ ] 2.6 `404.astro`.
@@ -599,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.5, 2026-12-15:** Tasks 2.1–2.3 done. `src/data/site.ts` created (name set, everything else `[PLACEHOLDER: …]`). `BaseLayout` + `Seo` (title format "Page | Christian Rivas", home is just the name; canonical, Open Graph, Twitter tags; `noindex` prop; display-font preload moved here from `/styleguide`). Theme: one inline head script (no-js to js, saved theme before paint), `ThemeToggle` (hidden under `.no-js`, label switches between "Switch to dark theme" and "Switch to light theme"), `theme.ts`. Header: wordmark, nav with `aria-current`, a plain list on wide screens and a `<details>` menu at 768px and below (the two lists are never shown together), `nav.ts` for Escape, close on link click, and focus back to the button. `/styleguide` now uses the layout and the real toggle. **Not done yet:** no `og:image` tag, because `public/og-default.png` doesn't exist yet (the default OG image comes later). Tested in Chrome: toggle, reload persistence, no flash, mobile menu, and JavaScript off.
 - **v0.4, 2026-12-15:** Tasks 1.5 and 1.6 done. §6.1 note: coral on surface-2 is only ~2.7:1, so meaningful coral UI parts sit on bg or surface only. **Fonts:** Fontsource variable WOFF2, Latin subset, weight axis only (`latin-wght`), written as our own `@font-face` rules in `src/styles/fonts.css` so only the Latin files reach the build. Measured in `dist`: full-axis files were 131,548 + 72,920 = 204,468 B (about 200 KB, over budget); weight-only files are 41,248 + 48,368 = 89,616 B (about 87.5 KB, within the 150 KB budget). Inter has a metric-matched Arial fallback; Bricolage Grotesque uses a plain fallback stack (its metrics are not set up). The display font is preloaded on `/styleguide` for now; the preload moves to the shared layout in Phase 2. New tokens: `--font-display`, `--font-body`, `--font-mono`, `--rotate-sticker`. Temporary `/styleguide` page added (noindex, filtered out of the sitemap); remove in task 8.8.
 - **v0.3, 2026-12-15:** Tasks 1.2, 1.3 and 1.4 done. Added `--color-on-highlight` (ink text on lime, because light text on lime is only 1.14:1 in dark mode) and focus-ring tokens. Light accent coral lightened from `#FF5A5F` to `#FA555A` so it reaches 3:1 on cream (2.89 to 3.05) for outlines. Final colors recorded in §6.1.
 - **v0.2, 2026-12-13:**

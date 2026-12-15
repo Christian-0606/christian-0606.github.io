@@ -1,7 +1,6 @@
 ---
 // TEMPORARY page (SPEC.md task 1.6). Remove before launch (task 8.8).
-import "../styles/global.css";
-import displayFontUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import BaseLayout from "../layouts/BaseLayout.astro";
 
 const colors = [
   "bg", "surface", "surface-2", "text", "text-muted", "primary", "on-primary",
@@ -12,25 +11,8 @@ const spaces = Array.from({ length: 12 }, (_, i) => i + 1);
 const radii = ["sm", "md", "lg", "pill"];
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>Styleguide (temporary)</title>
-    <link rel="preload" as="font" type="font/woff2" href={displayFontUrl} crossorigin />
-  </head>
-  <body>
-    <header class="bar">
-      <strong>Styleguide (temporary, noindex)</strong>
-      <div class="switch" role="group" aria-label="Theme">
-        <button type="button" class="btn btn-secondary" data-theme-set="light">Light</button>
-        <button type="button" class="btn btn-secondary" data-theme-set="dark">Dark</button>
-        <button type="button" class="btn btn-secondary" data-theme-set="system">System</button>
-      </div>
-    </header>
-
-    <main class="wrap">
+<BaseLayout title="Styleguide" noindex>
+    <div class="wrap">
       <h1>Styleguide</h1>
 
       <section>
@@ -115,7 +97,7 @@ const radii = ["sm", "md", "lg", "pill"];
           </p>
         </div>
       </section>
-    </main>
+    </div>
 
     <script is:inline>
       (function () {
@@ -126,34 +108,14 @@ const radii = ["sm", "md", "lg", "pill"];
             el.textContent = cs.getPropertyValue(el.dataset.token).trim();
           });
         }
-        document.querySelectorAll("[data-theme-set]").forEach(function (b) {
-          b.addEventListener("click", function () {
-            var v = b.dataset.themeSet;
-            if (v === "system") root.removeAttribute("data-theme");
-            else root.setAttribute("data-theme", v);
-            showValues();
-          });
-        });
+        new MutationObserver(showValues).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
         window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", showValues);
         showValues();
       })();
     </script>
 
     <style>
-      .bar {
-        position: sticky;
-        top: 0;
-        z-index: 1;
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-4);
-        align-items: center;
-        justify-content: space-between;
-        padding: var(--space-3) var(--gutter);
-        background-color: var(--color-surface);
-        border-bottom: var(--border-width) solid var(--color-border);
-      }
-      .switch, .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+      .row { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
       .wrap { max-width: var(--container); margin-inline: auto; padding: var(--space-8) var(--gutter); }
       section { margin-top: var(--space-9); }
       section > h2 { margin-bottom: var(--space-5); font-size: var(--step-3); }
@@ -198,5 +160,4 @@ const radii = ["sm", "md", "lg", "pill"];
         .btn:hover { transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1)); box-shadow: var(--shadow-card-hover); }
       }
     </style>
-  </body>
-</html>
+</BaseLayout>
