@@ -436,8 +436,8 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 0.3 `npm create astro@latest` with the minimal template, TypeScript strict, no git (it gets initialized next).
 - [x] 0.4 `git init`, add `.gitignore`, and make the first commit.
 - [x] 0.5 Create the GitHub repo `Christian-0606.github.io`, add it as a remote, and push `main`.
-- [ ] 0.6 Set `site` in the config and add `@astrojs/sitemap` (excluding the 404 page).
-- [ ] 0.7 Write a `README.md` covering run, build, and deploy.
+- [x] 0.6 Set `site` in the config and add `@astrojs/sitemap` (excluding the 404 page).
+- [x] 0.7 Write a `README.md` covering run, build, and deploy.
 
 ### Phase 1: Design foundation
 - [x] 1.1 Christian picks a visual direction (§5): **A. Arcade Pop**.

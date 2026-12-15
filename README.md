@@ -1,43 +1,49 @@
-# Astro Starter Kit: Minimal
+# Christian Rivas: personal website
 
-```sh
-npm create astro@latest -- --template minimal
+This is Christian Rivas's personal website. It is built with [Astro](https://astro.build) and hosted for free on GitHub Pages at https://christian-0606.github.io.
+
+All commands below are for PowerShell, run from the project folder (`C:\dev\christian-0606.github.io`).
+
+## Run it on your computer
+
+1. Install the tools the project needs (only the first time, or after pulling new changes):
+
+   ```powershell
+   npm install
+   ```
+
+2. Start the preview:
+
+   ```powershell
+   npm run dev
+   ```
+
+3. Open <http://localhost:4321> in your browser. The page updates by itself when you save a file.
+
+4. To stop it, click the PowerShell window and press `Ctrl + C`.
+
+## Build it
+
+```powershell
+npm run build
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+This makes the finished website and puts it in the **`dist`** folder. That folder is what gets published. You don't edit anything in it. To look at the finished version locally, run `npm run preview` and open the address it prints.
 
-## 🚀 Project Structure
+## How it gets deployed
 
-Inside of your Astro project, you'll see the following folders and files:
+Pushing to the `main` branch publishes the site automatically through GitHub Actions. You can also publish by hand: on GitHub, open the **Actions** tab, pick the deploy workflow, and press **Run workflow**.
 
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
-```
+Note: this deploy setup is not built yet. It comes in Phase 3 of the plan.
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+## Where the content lives
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `src/data/site.ts`: your personal info (name, tagline, bio, links, and so on).
+- `src/data/projects.ts`: your projects.
 
-Any static assets, like images, can be placed in the `public/` directory.
+Note: these files don't exist yet. They are created in later phases.
 
-## 🧞 Commands
+## Plan and rules
 
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+- [`SPEC.md`](SPEC.md): the full plan for the site and the task checklist.
+- [`CLAUDE.md`](CLAUDE.md): the working rules Claude follows in this project.
