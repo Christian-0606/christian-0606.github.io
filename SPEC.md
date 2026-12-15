@@ -185,6 +185,25 @@ Values below are for the chosen direction (Arcade Pop). The structure would be t
 --color-accent  --color-highlight
 --color-border  --color-focus
 ```
+**Final values (contrast-checked in task 1.4, 2026-12-15):**
+
+| Token | Light | Dark |
+|---|---|---|
+| bg | `#FFF8EC` | `#140D26` |
+| surface | `#FFFFFF` | `#1F1636` |
+| surface-2 | `#F6EBD6` | `#2A1F47` |
+| text | `#1A1033` | `#F5EFFF` |
+| text-muted | `#5B4F78` | `#BDB0DB` |
+| primary | `#6C2BD9` | `#A98BFF` |
+| on-primary | `#FFFFFF` | `#140D26` |
+| accent | `#FA555A` (was `#FF5A5F`) | `#FF7A7E` |
+| highlight | `#C6F432` | `#C6F432` |
+| on-highlight (added) | `#1A1033` | `#1A1033` |
+| border | `#1A1033` | `#F5EFFF` |
+| focus | `#6C2BD9` | `#C6F432` |
+
+Lowest contrast ratios: text-muted on surface-2 is 6.27:1 (light) and 7.50:1 (dark); primary as text is at least 5.65:1; on-primary on primary is 7.03:1 (light) and 7.02:1 (dark); focus on bg is 6.66:1 (light) and 14.69:1 (dark); accent on bg is 3.05:1 (light), for fills and outlines only. Coral and lime are never text.
+
 - Light values sit on `:root`, together with `color-scheme: light`.
 - Dark values apply in two places, and the manual toggle always beats the system setting:
   ```css
@@ -441,9 +460,9 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 
 ### Phase 1: Design foundation
 - [x] 1.1 Christian picks a visual direction (§5): **A. Arcade Pop**.
-- [ ] 1.2 `reset.css` and `global.css` (base element styles, prose, links, focus ring).
-- [ ] 1.3 `tokens.css`: colors for both themes (with the selector scoping from §6.1), type scale, spacing, radius, shadows, motion.
-- [ ] 1.4 Check the contrast of every text/background pair and adjust. Remember that coral fails as text on cream (§5). Record the final values in §6.1.
+- [x] 1.2 `reset.css` and `global.css` (base element styles, prose, links, focus ring).
+- [x] 1.3 `tokens.css`: colors for both themes (with the selector scoping from §6.1), type scale, spacing, radius, shadows, motion.
+- [x] 1.4 Check the contrast of every text/background pair and adjust. Remember that coral fails as text on cream (§5). Record the final values in §6.1.
 - [ ] 1.5 Install the fonts through Fontsource, preload the display font, and set the fallback stacks. **Measure the real subset sizes** of Bricolage Grotesque and Inter against the 150 KB font budget (§6.6). If they're over, use axis-limited Fontsource variants (for example weight-only instead of every axis).
 - [ ] 1.6 Build a temporary `/styleguide` page that shows the tokens, type, buttons, and chips. It must be noindexed and removed before launch.
 
@@ -580,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.3, 2026-12-15:** Tasks 1.2, 1.3 and 1.4 done. Added `--color-on-highlight` (ink text on lime, because light text on lime is only 1.14:1 in dark mode) and focus-ring tokens. Light accent coral lightened from `#FF5A5F` to `#FA555A` so it reaches 3:1 on cream (2.89 to 3.05) for outlines. Final colors recorded in §6.1.
 - **v0.2, 2026-12-13:**
   - **Decisions recorded:** visual direction set to **A. Arcade Pop** (§5, task 1.1 done). Project location decided: `C:\dev\christian-0606.github.io`, outside OneDrive (§7.5, task 0.2 done); §7.2 folder name made consistent. Display name is **Christian Rivas** (no nickname or wordmark), used in `site.ts`, the header wordmark, and 404/Contact copy. Hero tagline and intro stay placeholders; email stays a placeholder.
   - **Page transitions removed from the MVP:** `<ClientRouter />` / View Transitions taken out of §3, §6.7, §7.2 (BaseLayout comment), Phase 2, and old task 6.4 (Phase 6 tasks renumbered 6.1–6.5). Added to §11 as "Smooth page transitions", noting that scripts and the theme setting must survive page swaps.
