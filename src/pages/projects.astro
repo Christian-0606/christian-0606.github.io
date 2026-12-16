@@ -1,0 +1,129 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Chip from "../components/Chip.astro";
+import { site } from "../data/site";
+
+// TEMPORARY sample cards (SPEC.md task 4.5). Phase 5 replaces them with projects.ts + ProjectCard.
+// repo/live are left out on purpose: no link is shown until a real address is set.
+type Sample = { title: string; blurb: string; tags: string[]; repo?: string; live?: string; color: "primary" | "accent" | "highlight" };
+const samples: Sample[] = [
+  { title: "[PLACEHOLDER: project 1 title]", blurb: "[PLACEHOLDER: one-sentence blurb]", tags: ["[PLACEHOLDER: tag]", "[PLACEHOLDER: tag]"], color: "primary" },
+  { title: "[PLACEHOLDER: project 2 title]", blurb: "[PLACEHOLDER: one-sentence blurb]", tags: ["[PLACEHOLDER: tag]"], color: "accent" },
+  { title: "[PLACEHOLDER: project 3 title]", blurb: "[PLACEHOLDER: one-sentence blurb]", tags: ["[PLACEHOLDER: tag]", "[PLACEHOLDER: tag]", "[PLACEHOLDER: tag]"], color: "highlight" },
+];
+---
+
+<BaseLayout title="Projects">
+  <div class="wrap">
+    <h1>{site.projectsPage.heading}</h1>
+    <p class="intro">{site.projectsPage.intro}</p>
+
+    <ul class="grid" role="list">
+      {samples.map((p) => (
+        <li class="card">
+          <div class={`block block-${p.color}`} aria-hidden="true"></div>
+          <div class="body">
+            <h2>{p.title}</h2>
+            <p>{p.blurb}</p>
+            <ul class="tags" role="list">
+              {p.tags.slice(0, 3).map((t) => <li><Chip>{t}</Chip></li>)}
+            </ul>
+            <p class="links">
+              {p.repo ? <a href={p.repo}>Code<span class="visually-hidden"> for {p.title}</span></a>
+                : <span class="ph">Code<span class="visually-hidden"> for {p.title} (link coming soon)</span></span>}
+              {p.live ? <a href={p.live}>Live<span class="visually-hidden"> for {p.title}</span></a>
+                : <span class="ph">Live<span class="visually-hidden"> for {p.title} (link coming soon)</span></span>}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-9) var(--gutter) 0;
+  }
+
+  h1 { font-size: var(--step-5); }
+
+  .intro {
+    max-width: var(--container-prose);
+    margin-top: var(--space-5);
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+
+  .grid {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--space-8);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-7);
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  .block {
+    aspect-ratio: 16 / 9;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .block-primary { background-color: var(--color-primary); }
+  .block-accent { background-color: var(--color-accent); }
+  .block-highlight { background-color: var(--color-highlight); }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+    padding: var(--space-5);
+  }
+  .body h2 { font-size: var(--step-2); overflow-wrap: anywhere; }
+  .body p { overflow-wrap: anywhere; }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .links {
+    display: flex;
+    gap: var(--space-5);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-weight: 700;
+  }
+  .links a,
+  .links .ph {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-8);
+  }
+  .ph { color: var(--color-text-muted); }
+
+  @media (max-width: 1024px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 768px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .wrap { padding-top: var(--space-7); }
+  }
+</style>

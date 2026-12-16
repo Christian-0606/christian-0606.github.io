@@ -1,0 +1,112 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import SocialLinks from "../components/SocialLinks.astro";
+import { site } from "../data/site";
+
+const { contact } = site;
+
+// While the email is a placeholder, nothing links to or copies a fake address.
+const emailReady = !site.email.trim().startsWith("[PLACEHOLDER");
+const mailto = `mailto:${site.email}?subject=${encodeURIComponent(`Hi ${site.name}`)}`;
+---
+
+<BaseLayout title="Contact">
+  <div class="wrap">
+    <h1>{contact.heading}</h1>
+    <p class="invitation">{contact.invitation}</p>
+
+    <div class="actions">
+      {emailReady ? (
+        <Button href={mailto} class="big">{contact.mailtoLabel}</Button>
+      ) : (
+        <Button disabled class="big">{contact.mailtoLabel}</Button>
+      )}
+
+      <Button
+        variant="secondary"
+        class="copy-btn"
+        disabled={!emailReady}
+        data-email={emailReady ? site.email : undefined}
+        data-copied={contact.copiedMessage}
+      >
+        {contact.copyLabel}
+      </Button>
+    </div>
+
+    <p class="copy-status" role="status" aria-live="polite" data-copy-status></p>
+
+    <p class="email-line">
+      {contact.emailLabel}{" "}
+      {emailReady ? <a href={mailto}>{site.email}</a> : <span class="ph">{site.email}</span>}
+    </p>
+
+    <section aria-labelledby="social-heading">
+      <h2 id="social-heading">{contact.socialsHeading}</h2>
+      <SocialLinks />
+    </section>
+
+    <p class="reply">{contact.replyNote}</p>
+  </div>
+</BaseLayout>
+
+<script>
+  import "../scripts/copy-email";
+</script>
+
+<style>
+  .wrap {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-9) var(--gutter) 0;
+  }
+
+  h1 { font-size: var(--step-5); }
+
+  .invitation {
+    max-width: var(--container-prose);
+    margin-top: var(--space-5);
+    font-size: var(--step-2);
+    font-weight: 600;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+
+  .actions :global(.big) {
+    min-height: var(--space-9);
+    padding-inline: var(--space-8);
+    font-size: var(--step-1);
+  }
+
+  /* No copy button without JavaScript (SPEC.md §6.8) */
+  :global(.no-js) .actions :global(.copy-btn) { display: none; }
+
+  .copy-status {
+    min-height: var(--space-6);
+    margin-top: var(--space-3);
+    font-weight: 700;
+  }
+
+  .email-line { margin-top: var(--space-3); overflow-wrap: anywhere; }
+  .email-line a { font-weight: 700; }
+  .ph { color: var(--color-text-muted); }
+
+  section { margin-top: var(--space-9); }
+  section h2 { margin-bottom: var(--space-4); font-size: var(--step-3); }
+
+  .reply {
+    max-width: var(--container-prose);
+    margin-top: var(--space-8);
+    color: var(--color-text-muted);
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding-top: var(--space-7); }
+    .actions :global(.big) { padding-inline: var(--space-6); }
+  }
+</style>

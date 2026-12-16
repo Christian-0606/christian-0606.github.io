@@ -23,8 +23,7 @@ const currently = [
 
     <div class="hero-inner">
       <h1>
-        {firstWords}
-        <mark class="swipe">{lastWord}</mark>
+        {firstWords}{" "}<mark class="swipe">{lastWord}</mark>
       </h1>
       <p class="tagline">{site.tagline}</p>
       <p class="intro">{site.intro}</p>
@@ -83,7 +82,7 @@ const currently = [
   /* Lime highlighter swipe */
   .swipe {
     display: inline-block;
-    margin-left: var(--space-2);
+    margin-left: calc(var(--space-2) * -1);
     padding-inline: var(--space-2);
     color: var(--color-on-highlight);
     background: linear-gradient(transparent 12%, var(--color-highlight) 12%, var(--color-highlight) 92%, transparent 92%);
@@ -200,6 +199,7 @@ const currently = [
   }
 
   @media (max-width: 480px) {
+    .blob-coral { display: none; }
     .hero { padding-block: var(--space-9); }
     .band { padding: var(--space-6) var(--space-5); }
   }

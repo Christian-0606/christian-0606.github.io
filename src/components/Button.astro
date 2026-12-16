@@ -4,15 +4,17 @@ interface Props {
   variant?: "primary" | "secondary" | "highlight";
   type?: "button" | "submit";
   class?: string;
+  disabled?: boolean;
+  [attr: string]: unknown;
 }
 
-const { href, variant = "primary", type = "button", class: className } = Astro.props;
+const { href, variant = "primary", type = "button", class: className, disabled = false, ...rest } = Astro.props;
 ---
 
-{href ? (
-  <a class:list={["btn", `btn-${variant}`, className]} href={href}><slot /></a>
+{href && !disabled ? (
+  <a class:list={["btn", `btn-${variant}`, className]} href={href} {...rest}><slot /></a>
 ) : (
-  <button class:list={["btn", `btn-${variant}`, className]} type={type}><slot /></button>
+  <button class:list={["btn", `btn-${variant}`, className]} type={type} disabled={disabled} {...rest}><slot /></button>
 )}
 
 <style>
@@ -39,20 +41,26 @@ const { href, variant = "primary", type = "button", class: className } = Astro.p
   .btn-secondary { background-color: var(--color-surface); color: var(--color-text); }
   .btn-highlight { background-color: var(--color-highlight); color: var(--color-on-highlight); }
 
+  /* Placeholder / not-ready state: no shadow, dashed outline, no motion */
+  .btn:disabled {
+    background-color: var(--color-surface-2);
+    color: var(--color-text-muted);
+    border-style: dashed;
+    box-shadow: none;
+    cursor: not-allowed;
+    transform: none;
+  }
+
   /* Touch / press feedback */
-  .btn:active {
+  .btn:not(:disabled):active {
     transform: translate(var(--space-1), var(--space-1));
     box-shadow: none;
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .btn:hover {
+    .btn:not(:disabled):hover {
       transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1));
       box-shadow: var(--shadow-card-hover);
-    }
-    .btn:active {
-      transform: translate(var(--space-1), var(--space-1));
-      box-shadow: none;
     }
   }
 </style>

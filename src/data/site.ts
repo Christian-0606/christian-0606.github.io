@@ -24,6 +24,17 @@ export interface Site {
   skills: Record<string, string[]>;
   timeline: TimelineItem[];
   resume: boolean;
+  contact: {
+    heading: string;
+    invitation: string;
+    mailtoLabel: string;
+    copyLabel: string;
+    copiedMessage: string;
+    emailLabel: string;
+    socialsHeading: string;
+    replyNote: string;
+  };
+  projectsPage: { heading: string; intro: string };
   home: {
     ctaProjects: string;
     ctaContact: string;
@@ -75,6 +86,20 @@ export const site: Site = {
   timeline: [],
   // Off on purpose for now: the résumé link needs resume: true AND public/resume.pdf.
   resume: false,
+  contact: {
+    heading: "Contact",
+    invitation: "[PLACEHOLDER: warm invitation, e.g. want to collaborate, chat, or just say hi?]",
+    mailtoLabel: "Email me",
+    copyLabel: "Copy email",
+    copiedMessage: "Copied!",
+    emailLabel: "Or write to",
+    socialsHeading: "Elsewhere",
+    replyNote: "[PLACEHOLDER: reply note, e.g. how fast Christian usually replies]",
+  },
+  projectsPage: {
+    heading: "Projects",
+    intro: "[PLACEHOLDER: one-line intro to the projects page]",
+  },
   home: {
     ctaProjects: "See my projects",
     ctaContact: "Say hi",

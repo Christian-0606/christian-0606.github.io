@@ -483,9 +483,9 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 4.1 `site.ts` with every placeholder field (name is "Christian Rivas").
 - [x] 4.2 Home: static hero, "currently" strip, contact band (featured projects come in Phase 5).
 - [x] 4.3 About: all sections, with optional sections hidden when empty.
-- [ ] 4.4 Contact: mailto button, visible email, `copy-email.ts`, socials.
-- [ ] 4.5 Projects: page layout with 3 hardcoded sample cards.
-- [ ] 4.6 Responsive pass on every page at 1440, 1024, 768, 480, and 320.
+- [x] 4.4 Contact: mailto button, visible email, `copy-email.ts`, socials.
+- [x] 4.5 Projects: page layout with 3 hardcoded sample cards.
+- [x] 4.6 Responsive pass on every page at 1440, 1024, 768, 480, and 320.
 
 ### Phase 5: Projects
 - [ ] 5.1 `src/data/projects.ts` with the `Project` type (§7.3) and 1–3 real entries.
@@ -534,7 +534,7 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [ ] Projects to feature, in order. For each: a one-sentence blurb, repo link, optional live link, and an optional screenshot with alt text
 - [ ] Skills and tools, grouped
 - [ ] "Currently" items: building, learning, into
-- [ ] 4–6 quick facts or fun facts
+- [x] 4.6 quick facts or fun facts
 - [ ] Timeline milestones (optional)
 - [ ] Résumé PDF (optional)
 - [ ] Reply-time note
@@ -599,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.9, 2026-12-16:** Tasks 4.4–4.6 done. Contact page: mailto button, visible email, `copy-email.ts` copy button with a "Copied!" message in an `aria-live` region (hidden under `.no-js`), socials, reply note; all words in `site.ts` (`contact`). While the email is a placeholder, the mailto and copy buttons render disabled (dashed outline) and nothing links to or copies a fake address; with a real email they turn on automatically (tested with a temporary address, then reverted). `Button` gained a `disabled` state. Projects page: intro plus 3 hardcoded sample cards (colored block, title, blurb, up to 3 tags, "Code"/"Live" shown as plain text until a real link is set, with names like "Code for <title>"); Phase 5 replaces them. Responsive pass at 1440/1024/768/480/320 in light and dark on all five pages: no sideways overflow, no console errors (the 404 page only logs its own 404 status), every button and link at least 44px tall. Fixes: header wrapped at 320px (smaller wordmark and gaps at 480px and below), footer "Astro" link was 36px tall, hero coral shape overlapped the name at 480px and below (hidden there), "Rivas" now sits flush left when it wraps.
 - **v0.8, 2026-12-16:** Tasks 4.1–4.3 done. `site.ts` now holds all Home/About copy slots (`home`, `about`) on top of the §7.4 fields; timeline and "Beyond code" are empty and `resume` is false, so those About sections and the résumé link are hidden (checked in the built HTML). New shared `Button` (primary / secondary / highlight) and `Chip` components. Home: static hero (lime swipe on the last word of the name, sticker tagline, static decorative shapes), Currently strip, contact band. About: photo slot with a CSS-only frame until a photo is set, bio, quick facts, grouped skill chips, optional timeline / beyond code / résumé (résumé needs `resume: true` and `public/resume.pdf`). Checked light and dark at desktop and phone width.
 - **v0.7, 2026-12-16:** Phase 3 done. `deploy.yml` written per §8.2 with versions from the Astro guide: `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`. Push run and manual "Run workflow" run both succeeded. Live site loads; `/nope` serves the 404 page with a real 404 status.
 - **v0.6, 2026-12-15:** Tasks 2.4–2.6 done. `Footer` + `SocialLinks` read everything from `site.ts`; a social link or the email that is still a `[PLACEHOLDER…]` shows as plain text, not a link. Icons are inline SVGs with `aria-hidden="true"` and every link has a visible text label. Skip link ("Skip to content") is the first element in `<body>`, hidden until focused, jumps to `<main id="main">`. Landmark check on the built pages (home, 404, styleguide): one header, nav, main, footer and h1 each; headings in order. `404.astro`: noindex, playful placeholder message, inline-SVG gag (a lime "0" that wandered off), "Take me home" button; h1 is "Page not found". Confirmed `sitemap-0.xml` lists only `/` (no 404, no styleguide).
