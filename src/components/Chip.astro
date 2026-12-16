@@ -1,0 +1,28 @@
+---
+interface Props {
+  variant?: "default" | "accent" | "highlight";
+  tilt?: boolean;
+}
+
+const { variant = "default", tilt = false } = Astro.props;
+---
+
+<span class:list={["chip", `chip-${variant}`, { tilt }]}><slot /></span>
+
+<style>
+  .chip {
+    display: inline-block;
+    padding: var(--space-1) var(--space-4);
+    font-weight: 700;
+    font-size: var(--step--1);
+    line-height: var(--leading-body);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+  }
+
+  .chip-accent { background-color: var(--color-accent); color: var(--color-on-highlight); }
+  .chip-highlight { background-color: var(--color-highlight); color: var(--color-on-highlight); }
+  .tilt { transform: rotate(var(--rotate-sticker)); }
+</style>

@@ -1,0 +1,226 @@
+---
+import { existsSync } from "node:fs";
+import { Image } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Button from "../components/Button.astro";
+import Chip from "../components/Chip.astro";
+import { site } from "../data/site";
+
+const { about } = site;
+
+// Hide-when-empty rules (SPEC.md §4)
+const hasTimeline = site.timeline.length > 0;
+const hasBeyondCode = about.beyondCode.length > 0;
+const showResume = site.resume && existsSync("public/resume.pdf");
+const skillGroups = Object.entries(site.skills).filter(([, items]) => items.length > 0);
+---
+
+<BaseLayout title="About">
+  <div class="wrap">
+    <h1>{about.heading}</h1>
+
+    <div class="top">
+      <figure class="photo">
+        {about.photo ? (
+          <Image class="photo-img" src={about.photo.src} alt={about.photo.alt} widths={[400, 800]} sizes="(max-width: 768px) 80vw, 400px" />
+        ) : (
+          <div class="frame" role="img" aria-label="Photo of Christian Rivas coming soon">
+            <span class="frame-face" aria-hidden="true">
+              <span class="eye"></span><span class="eye"></span>
+              <span class="smile"></span>
+            </span>
+            <span class="frame-text">{about.photoPlaceholder}</span>
+          </div>
+        )}
+      </figure>
+
+      <section class="bio" aria-labelledby="bio-heading">
+        <h2 id="bio-heading">{about.bioHeading}</h2>
+        <div class="prose">
+          {about.bio.map((p) => <p>{p}</p>)}
+        </div>
+        {showResume && (
+          <p class="resume"><Button href="/resume.pdf" variant="secondary">{about.resumeLabel}</Button></p>
+        )}
+      </section>
+    </div>
+
+    <section aria-labelledby="facts-heading">
+      <h2 id="facts-heading">{about.quickFactsHeading}</h2>
+      <ul class="facts" role="list">
+        {site.quickFacts.map((f) => <li>{f}</li>)}
+      </ul>
+    </section>
+
+    <section aria-labelledby="skills-heading">
+      <h2 id="skills-heading">{about.skillsHeading}</h2>
+      <div class="skill-groups">
+        {skillGroups.map(([group, items]) => (
+          <div class="skill-group">
+            <h3>{group}</h3>
+            <ul class="chips" role="list">
+              {items.map((s) => <li><Chip>{s}</Chip></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    {hasTimeline && (
+      <section aria-labelledby="timeline-heading">
+        <h2 id="timeline-heading">{about.timelineHeading}</h2>
+        <ol class="timeline" role="list">
+          {site.timeline.map((t) => (
+            <li>
+              <Chip variant="highlight">{t.when}</Chip>
+              <h3>{t.title}</h3>
+              <p>{t.note}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )}
+
+    {hasBeyondCode && (
+      <section aria-labelledby="beyond-heading">
+        <h2 id="beyond-heading">{about.beyondCodeHeading}</h2>
+        <div class="prose">
+          {about.beyondCode.map((p) => <p>{p}</p>)}
+        </div>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .wrap {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-9) var(--gutter) 0;
+  }
+
+  h1 { font-size: var(--step-5); }
+
+  .wrap > section { margin-top: var(--space-section); }
+  .wrap h2 { margin-bottom: var(--space-5); font-size: var(--step-3); }
+
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+    gap: var(--space-9);
+    align-items: start;
+    margin-top: var(--space-8);
+  }
+  .top .bio { margin-top: 0; }
+
+  /* Photo slot */
+  .photo { transform: rotate(var(--rotate-sticker)); }
+  .photo :global(.photo-img) {
+    width: 100%;
+    height: auto;
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+
+  /* Playful CSS-only frame (no fake image) */
+  .frame {
+    aspect-ratio: 4 / 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-5);
+    padding: var(--space-6);
+    text-align: center;
+    background-color: var(--color-highlight);
+    color: var(--color-on-highlight);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+  }
+  .frame-face {
+    position: relative;
+    display: block;
+    width: var(--space-11);
+    height: var(--space-11);
+    border: var(--border-width) solid var(--color-on-highlight);
+    border-radius: var(--radius-pill);
+  }
+  .eye {
+    position: absolute;
+    top: 35%;
+    width: var(--space-3);
+    height: var(--space-3);
+    background-color: var(--color-on-highlight);
+    border-radius: var(--radius-pill);
+  }
+  .eye:nth-child(1) { left: 28%; }
+  .eye:nth-child(2) { right: 28%; }
+  .smile {
+    position: absolute;
+    left: 30%;
+    right: 30%;
+    bottom: 22%;
+    height: var(--space-3);
+    border-bottom: var(--border-width) solid var(--color-on-highlight);
+    border-radius: 0 0 var(--radius-pill) var(--radius-pill);
+  }
+  .frame-text { font-weight: 700; overflow-wrap: anywhere; }
+
+  /* Quick facts */
+  .facts {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: var(--space-5);
+  }
+  .facts li {
+    padding: var(--space-4) var(--space-5);
+    font-weight: 600;
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    overflow-wrap: anywhere;
+  }
+  .facts li:nth-child(even) { transform: rotate(calc(var(--rotate-sticker) * -0.5)); }
+  .facts li:nth-child(odd) { transform: rotate(calc(var(--rotate-sticker) * 0.5)); }
+
+  /* Skills */
+  .skill-groups { display: grid; gap: var(--space-6); }
+  .skill-group h3 { margin-bottom: var(--space-3); font-size: var(--step-1); }
+  .chips {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  /* Timeline */
+  .timeline {
+    list-style: none;
+    padding: 0 0 0 var(--space-5);
+    display: grid;
+    gap: var(--space-6);
+    border-left: var(--border-width) solid var(--color-border);
+  }
+  .timeline h3 { margin-top: var(--space-2); font-size: var(--step-1); }
+
+  .resume { margin-top: var(--space-6); }
+
+  @media (max-width: 1024px) {
+    .top { gap: var(--space-7); }
+  }
+
+  @media (max-width: 768px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .photo { max-width: 18rem; }
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding-top: var(--space-7); }
+  }
+</style>
