@@ -32,9 +32,8 @@ This makes the finished website and puts it in the **`dist`** folder. That folde
 
 ## How it gets deployed
 
-Pushing to the `main` branch publishes the site automatically through GitHub Actions. You can also publish by hand: on GitHub, open the **Actions** tab, pick the deploy workflow, and press **Run workflow**.
+Pushing to the `main` branch publishes the site automatically through GitHub Actions (`.github/workflows/deploy.yml`). You can also publish by hand: on GitHub, open the **Actions** tab, click **Deploy to GitHub Pages**, then **Run workflow**. The site is live at https://christian-0606.github.io.
 
-Note: this deploy setup is not built yet. It comes in Phase 3 of the plan.
 
 ## Where the content lives
 

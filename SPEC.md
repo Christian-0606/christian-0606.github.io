@@ -475,9 +475,9 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 2.6 `404.astro`.
 
 ### Phase 3: Deploy early
-- [ ] 3.1 Write `deploy.yml` (§8.2).
-- [ ] 3.2 Set Pages Source to GitHub Actions, push, and confirm the placeholder site is live at https://christian-0606.github.io.
-- [ ] 3.3 Confirm the manual **Run workflow** button works.
+- [x] 3.1 Write `deploy.yml` (§8.2).
+- [x] 3.2 Set Pages Source to GitHub Actions, push, and confirm the placeholder site is live at https://christian-0606.github.io.
+- [x] 3.3 Confirm the manual **Run workflow** button works.
 
 ### Phase 4: Pages with placeholders
 - [ ] 4.1 `site.ts` with every placeholder field (name is "Christian Rivas").
@@ -599,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.7, 2026-12-16:** Phase 3 done. `deploy.yml` written per §8.2 with versions from the Astro guide: `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`. Push run and manual "Run workflow" run both succeeded. Live site loads; `/nope` serves the 404 page with a real 404 status.
 - **v0.6, 2026-12-15:** Tasks 2.4–2.6 done. `Footer` + `SocialLinks` read everything from `site.ts`; a social link or the email that is still a `[PLACEHOLDER…]` shows as plain text, not a link. Icons are inline SVGs with `aria-hidden="true"` and every link has a visible text label. Skip link ("Skip to content") is the first element in `<body>`, hidden until focused, jumps to `<main id="main">`. Landmark check on the built pages (home, 404, styleguide): one header, nav, main, footer and h1 each; headings in order. `404.astro`: noindex, playful placeholder message, inline-SVG gag (a lime "0" that wandered off), "Take me home" button; h1 is "Page not found". Confirmed `sitemap-0.xml` lists only `/` (no 404, no styleguide).
 - **v0.5, 2026-12-15:** Tasks 2.1–2.3 done. `src/data/site.ts` created (name set, everything else `[PLACEHOLDER: …]`). `BaseLayout` + `Seo` (title format "Page | Christian Rivas", home is just the name; canonical, Open Graph, Twitter tags; `noindex` prop; display-font preload moved here from `/styleguide`). Theme: one inline head script (no-js to js, saved theme before paint), `ThemeToggle` (hidden under `.no-js`, label switches between "Switch to dark theme" and "Switch to light theme"), `theme.ts`. Header: wordmark, nav with `aria-current`, a plain list on wide screens and a `<details>` menu at 768px and below (the two lists are never shown together), `nav.ts` for Escape, close on link click, and focus back to the button. `/styleguide` now uses the layout and the real toggle. **Not done yet:** no `og:image` tag, because `public/og-default.png` doesn't exist yet (the default OG image comes later). Tested in Chrome: toggle, reload persistence, no flash, mobile menu, and JavaScript off.
 - **v0.4, 2026-12-15:** Tasks 1.5 and 1.6 done. §6.1 note: coral on surface-2 is only ~2.7:1, so meaningful coral UI parts sit on bg or surface only. **Fonts:** Fontsource variable WOFF2, Latin subset, weight axis only (`latin-wght`), written as our own `@font-face` rules in `src/styles/fonts.css` so only the Latin files reach the build. Measured in `dist`: full-axis files were 131,548 + 72,920 = 204,468 B (about 200 KB, over budget); weight-only files are 41,248 + 48,368 = 89,616 B (about 87.5 KB, within the 150 KB budget). Inter has a metric-matched Arial fallback; Bricolage Grotesque uses a plain fallback stack (its metrics are not set up). The display font is preloaded on `/styleguide` for now; the preload moves to the shared layout in Phase 2. New tokens: `--font-display`, `--font-body`, `--font-mono`, `--rotate-sticker`. Temporary `/styleguide` page added (noindex, filtered out of the sitemap); remove in task 8.8.
