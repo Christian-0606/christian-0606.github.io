@@ -1,0 +1,113 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Page not found" description={`Page not found on ${site.name}'s site.`} noindex>
+  <section class="not-found">
+    <div class="gag" aria-hidden="true">
+      <span class="digit">4</span>
+      <svg class="ghost-zero" viewBox="0 0 120 140" width="120" height="140" focusable="false">
+        <ellipse cx="60" cy="68" rx="52" ry="58" class="body" />
+        <circle cx="42" cy="58" r="12" class="eye-white" />
+        <circle cx="78" cy="58" r="12" class="eye-white" />
+        <circle cx="38" cy="58" r="5" class="pupil" />
+        <circle cx="74" cy="58" r="5" class="pupil" />
+        <path d="M44 92 Q60 104 76 92" class="mouth" />
+        <path d="M34 124 L26 138 M86 124 L94 138" class="legs" />
+      </svg>
+      <span class="digit">4</span>
+    </div>
+
+    <h1>Page not found</h1>
+    <p class="message">[PLACEHOLDER: playful 404 message, e.g. "This page wandered off."]</p>
+    <p class="note">
+      Nothing lives at this address on {site.name}'s site.
+    </p>
+    <a class="button" href="/">Take me home</a>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    max-width: var(--container);
+    margin-inline: auto;
+    padding: var(--space-section) var(--gutter);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-5);
+  }
+
+  .gag {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--space-3);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(6rem, 4rem + 12vw, 12rem);
+    line-height: 0.8;
+    color: var(--color-primary);
+  }
+
+  .digit { display: block; }
+
+  .ghost-zero {
+    width: 0.8em;
+    height: auto;
+    transform: rotate(8deg);
+    overflow: visible;
+  }
+
+  .body {
+    fill: var(--color-highlight);
+    stroke: var(--color-border);
+    stroke-width: var(--border-width);
+  }
+  .eye-white {
+    fill: var(--color-surface);
+    stroke: var(--color-border);
+    stroke-width: var(--border-width);
+  }
+  .pupil { fill: var(--color-on-highlight); }
+  .mouth, .legs {
+    fill: none;
+    stroke: var(--color-border);
+    stroke-width: var(--border-width);
+    stroke-linecap: round;
+  }
+
+  /* The gag already says 404 visually; the h1 stays as the page heading */
+  h1 { font-size: var(--step-4); }
+
+  .message {
+    font-size: var(--step-2);
+    font-weight: 700;
+  }
+
+  .note { color: var(--color-text-muted); }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-8);
+    padding: var(--space-2) var(--space-7);
+    font-weight: 800;
+    color: var(--color-on-primary);
+    background-color: var(--color-primary);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+
+  .button:active { transform: scale(0.97); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import { site } from "../data/site";
+import SocialLinks from "./SocialLinks.astro";
+
+const emailIsPlaceholder = site.email.trim().startsWith("[PLACEHOLDER");
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="inner">
+    <SocialLinks />
+
+    <p class="email">
+      {emailIsPlaceholder ? (
+        <span>{site.email}</span>
+      ) : (
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      )}
+    </p>
+
+    <p class="fine">
+      <small>
+        Built with <a href="https://astro.build/">Astro</a> · © {year} {site.name}
+      </small>
+    </p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    margin-top: var(--space-section);
+    padding: var(--space-7) var(--gutter);
+    background-color: var(--color-surface);
+    border-top: var(--border-width) solid var(--color-border);
+  }
+
+  .inner {
+    max-width: var(--container);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4) var(--space-7);
+  }
+
+  .email span { color: var(--color-text-muted); }
+
+  .email a,
+  .fine a {
+    display: inline-block;
+    padding-block: var(--space-2);
+  }
+
+  .fine { color: var(--color-text-muted); }
+
+  @media (max-width: 768px) {
+    .inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
