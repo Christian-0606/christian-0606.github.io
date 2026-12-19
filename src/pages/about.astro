@@ -4,6 +4,7 @@ import { Image } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import Chip from "../components/Chip.astro";
+import Reveal from "../components/Reveal.astro";
 import { site } from "../data/site";
 
 const { about } = site;
@@ -45,14 +46,14 @@ const skillGroups = Object.entries(site.skills).filter(([, items]) => items.leng
       </section>
     </div>
 
-    <section aria-labelledby="facts-heading">
+    <Reveal class="block"><section aria-labelledby="facts-heading">
       <h2 id="facts-heading">{about.quickFactsHeading}</h2>
       <ul class="facts" role="list">
         {site.quickFacts.map((f) => <li>{f}</li>)}
       </ul>
-    </section>
+    </section></Reveal>
 
-    <section aria-labelledby="skills-heading">
+    <Reveal class="block"><section aria-labelledby="skills-heading">
       <h2 id="skills-heading">{about.skillsHeading}</h2>
       <div class="skill-groups">
         {skillGroups.map(([group, items]) => (
@@ -64,10 +65,10 @@ const skillGroups = Object.entries(site.skills).filter(([, items]) => items.leng
           </div>
         ))}
       </div>
-    </section>
+    </section></Reveal>
 
     {hasTimeline && (
-      <section aria-labelledby="timeline-heading">
+      <Reveal class="block"><section aria-labelledby="timeline-heading">
         <h2 id="timeline-heading">{about.timelineHeading}</h2>
         <ol class="timeline" role="list">
           {site.timeline.map((t) => (
@@ -78,16 +79,16 @@ const skillGroups = Object.entries(site.skills).filter(([, items]) => items.leng
             </li>
           ))}
         </ol>
-      </section>
+      </section></Reveal>
     )}
 
     {hasBeyondCode && (
-      <section aria-labelledby="beyond-heading">
+      <Reveal class="block"><section aria-labelledby="beyond-heading">
         <h2 id="beyond-heading">{about.beyondCodeHeading}</h2>
         <div class="prose">
           {about.beyondCode.map((p) => <p>{p}</p>)}
         </div>
-      </section>
+      </section></Reveal>
     )}
   </div>
 </BaseLayout>
@@ -101,7 +102,7 @@ const skillGroups = Object.entries(site.skills).filter(([, items]) => items.leng
 
   h1 { font-size: var(--step-5); }
 
-  .wrap > section { margin-top: var(--space-section); }
+  .wrap > :global(.block) { margin-top: var(--space-section); }
   .wrap h2 { margin-bottom: var(--space-5); font-size: var(--step-3); }
 
   .top {

@@ -43,6 +43,7 @@
 
   :global(.no-js) .theme-toggle { display: none; }
 
+  .theme-toggle:focus-visible { transform: rotate(var(--rotate-sticker)) scale(1.08); }
   .theme-toggle:active { transform: scale(0.94); }
   @media (hover: hover) and (pointer: fine) {
     .theme-toggle:hover { transform: rotate(var(--rotate-sticker)) scale(1.08); }

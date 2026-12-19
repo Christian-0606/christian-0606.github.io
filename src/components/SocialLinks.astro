@@ -59,6 +59,10 @@ const items = site.socials.map((s) => {
     transition: transform var(--dur-fast) var(--ease-out);
   }
 
+  .social-links a:focus-visible {
+    border-color: var(--color-border);
+    transform: rotate(var(--rotate-sticker));
+  }
   .social-links a:active { transform: scale(0.97); }
 
   @media (hover: hover) and (pointer: fine) {

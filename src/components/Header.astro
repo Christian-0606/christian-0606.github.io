@@ -112,6 +112,7 @@ const isCurrent = (href: string) =>
   @media (hover: hover) and (pointer: fine) {
     .nav-list a:hover::after { transform: scaleX(1); }
   }
+  .nav-list a:focus-visible::after { transform: scaleX(1); }
   .nav-list a:active { transform: scale(0.97); }
 
   /* Menu button (mobile) */
@@ -132,6 +133,7 @@ const isCurrent = (href: string) =>
   }
   .menu summary::-webkit-details-marker { display: none; }
   .menu[open] summary { background-color: var(--color-primary); color: var(--color-on-primary); }
+  .menu summary:focus-visible { transform: rotate(var(--rotate-sticker)); }
   .menu summary:active { transform: scale(0.96); }
   @media (hover: hover) and (pointer: fine) {
     .menu summary:hover { transform: rotate(var(--rotate-sticker)); }

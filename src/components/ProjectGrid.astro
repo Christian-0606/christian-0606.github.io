@@ -1,5 +1,6 @@
 ---
 import ProjectCard from "./ProjectCard.astro";
+import Reveal from "./Reveal.astro";
 import type { Project } from "../data/projects";
 
 interface Props {
@@ -11,7 +12,7 @@ const { projects } = Astro.props;
 
 <ul class="grid" role="list">
   {projects.map((p, i) => (
-    <li><ProjectCard project={p} index={i} /></li>
+    <Reveal as="li" index={i % 3}><ProjectCard project={p} index={i} /></Reveal>
   ))}
 </ul>
 
@@ -25,5 +26,5 @@ const { projects } = Astro.props;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
     gap: var(--space-7);
   }
-  .grid > li { min-width: 0; }
+  .grid > :global(li) { min-width: 0; }
 </style>

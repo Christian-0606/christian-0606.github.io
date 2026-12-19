@@ -34,9 +34,9 @@ const tags = (project.tags ?? []).slice(0, 3);
         </ul>
       )}
       <p class="links">
-        <a href={project.repo}>Code<span class="visually-hidden"> for {project.title}</span><span aria-hidden="true"> ↗</span></a>
+        <a href={project.repo}>Code<span class="visually-hidden"> for {project.title}</span><span class="arrow" aria-hidden="true">↗</span></a>
         {project.live && (
-          <a href={project.live}>Live<span class="visually-hidden"> for {project.title}</span><span aria-hidden="true"> ↗</span></a>
+          <a href={project.live}>Live<span class="visually-hidden"> for {project.title}</span><span class="arrow" aria-hidden="true">↗</span></a>
         )}
       </p>
     </div>
@@ -125,18 +125,31 @@ const tags = (project.tags ?? []).slice(0, 3);
     .links { margin-top: var(--space-3); }
   }
 
+  .arrow {
+    display: inline-block;
+    margin-left: var(--space-1);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .links a:focus-visible .arrow { transform: translate(var(--space-1), calc(var(--space-1) * -1)); }
+
+  /* Keyboard focus on a link inside the card lifts it like hover does. */
+  .card:has(:focus-visible) {
+    transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1));
+    box-shadow: var(--shadow-card-hover);
+  }
+
   /* Touch: press feedback */
   .card:active {
     transform: translate(var(--space-1), var(--space-1));
     box-shadow: none;
   }
 
-  /* Mouse: lift. Focus inside the card gets the same lift. */
+  /* Mouse: lift */
   @media (hover: hover) and (pointer: fine) {
-    .card:hover,
-    .card:focus-within {
+    .card:hover {
       transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1));
       box-shadow: var(--shadow-card-hover);
     }
+    .links a:hover .arrow { transform: translate(var(--space-1), calc(var(--space-1) * -1)); }
   }
 </style>

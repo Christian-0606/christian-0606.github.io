@@ -20,9 +20,16 @@ const { variant = "default", tilt = false } = Astro.props;
     color: var(--color-text);
     border: var(--border-width) solid var(--color-border);
     border-radius: var(--radius-pill);
+    transition: transform var(--dur-fast) var(--ease-bounce);
   }
 
   .chip-accent { background-color: var(--color-accent); color: var(--color-on-highlight); }
   .chip-highlight { background-color: var(--color-highlight); color: var(--color-on-highlight); }
   .tilt { transform: rotate(var(--rotate-sticker)); }
+
+  /* Chips are labels, not controls, so there is no keyboard focus to mirror. */
+  @media (hover: hover) and (pointer: fine) {
+    .chip:hover { transform: rotate(calc(var(--rotate-sticker) * -1)); }
+    .tilt:hover { transform: rotate(calc(var(--rotate-sticker) * -1)) scale(1.05); }
+  }
 </style>

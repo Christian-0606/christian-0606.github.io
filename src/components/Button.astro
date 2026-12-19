@@ -51,6 +51,12 @@ const { href, variant = "primary", type = "button", class: className, disabled =
     transform: none;
   }
 
+  /* Keyboard focus gets the same lift as hover */
+  .btn:not(:disabled):focus-visible {
+    transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1));
+    box-shadow: var(--shadow-card-hover);
+  }
+
   /* Touch / press feedback */
   .btn:not(:disabled):active {
     transform: translate(var(--space-1), var(--space-1));

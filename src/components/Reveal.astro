@@ -1,0 +1,38 @@
+---
+// Wrapper that fades in and rises once when scrolled into view (SPEC.md §6.7).
+// `index` staggers items in a group by --reveal-stagger (60ms) each.
+// Do not use it on the hero or anything at the very top of a page.
+interface Props {
+  as?: string;
+  index?: number;
+  class?: string;
+}
+
+const { as: Tag = "div", index = 0, class: className } = Astro.props;
+---
+
+<Tag class:list={["reveal", className]} data-reveal style={`--reveal-i: ${index}`}><slot /></Tag>
+
+<script>
+  import "../scripts/reveal.ts";
+</script>
+
+<style is:global>
+  /* Hidden only after reveal.ts has run (html.reveal-ready), so it can never be stuck invisible. */
+  .reveal-ready .reveal:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(var(--reveal-rise));
+  }
+  .reveal-ready .reveal {
+    transition:
+      opacity var(--dur-slow) var(--ease-out) calc(var(--reveal-i, 0) * var(--reveal-stagger)),
+      transform var(--dur-slow) var(--ease-out) calc(var(--reveal-i, 0) * var(--reveal-stagger));
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal-ready .reveal:not(.is-revealed) {
+      opacity: 1;
+      transform: none;
+    }
+    .reveal-ready .reveal { transition: none; }
+  }
+</style>
