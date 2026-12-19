@@ -34,8 +34,10 @@ export interface Site {
     socialsHeading: string;
     replyNote: string;
   };
-  projectsPage: { heading: string; intro: string };
+  projectsPage: { heading: string; intro: string; emptyMessage: string; githubLabel: string; githubUrl: string };
   home: {
+    featuredHeading: string;
+    seeAllProjects: string;
     ctaProjects: string;
     ctaContact: string;
     currentlyHeading: string;
@@ -99,8 +101,13 @@ export const site: Site = {
   projectsPage: {
     heading: "Projects",
     intro: "[PLACEHOLDER: one-line intro to the projects page]",
+    emptyMessage: "[PLACEHOLDER: friendly empty-state message, e.g. nothing here yet, but good stuff is cooking]",
+    githubLabel: "See my GitHub profile",
+    githubUrl: "https://github.com/Christian-0606",
   },
   home: {
+    featuredHeading: "Featured projects",
+    seeAllProjects: "See all projects →",
     ctaProjects: "See my projects",
     ctaContact: "Say hi",
     currentlyHeading: "Currently",

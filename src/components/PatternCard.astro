@@ -1,0 +1,62 @@
+---
+// CSS-only colored block for projects without an image (SPEC.md §7.3).
+// Arcade Pop sticker look: bold color, a big sticker circle with the project's first letter,
+// and a small tilted square. Purely decorative, so it is hidden from assistive tech.
+interface Props {
+  title: string;
+  variant?: "primary" | "accent" | "highlight";
+}
+
+const { title, variant = "primary" } = Astro.props;
+const letter = (Array.from(title.trim())[0] ?? "").toUpperCase();
+---
+
+<div class:list={["pattern", `pattern-${variant}`]} aria-hidden="true">
+  <span class="square"></span>
+  <span class="sticker">{letter}</span>
+</div>
+
+<style>
+  .pattern {
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    min-height: var(--space-12);
+    height: 100%;
+    border-color: var(--color-border);
+  }
+  .pattern-primary { background-color: var(--color-primary); }
+  .pattern-accent { background-color: var(--color-accent); }
+  .pattern-highlight { background-color: var(--color-highlight); }
+
+  .sticker {
+    display: grid;
+    place-items: center;
+    width: var(--space-11);
+    height: var(--space-11);
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--step-5);
+    line-height: 1;
+    color: var(--color-text);
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-card);
+    transform: rotate(var(--rotate-sticker));
+  }
+
+  .square {
+    position: absolute;
+    top: var(--space-5);
+    right: var(--space-7);
+    width: var(--space-8);
+    height: var(--space-8);
+    background-color: var(--color-surface-2);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-md);
+    transform: rotate(14deg);
+  }
+  .pattern-highlight .square { background-color: var(--color-accent); }
+</style>

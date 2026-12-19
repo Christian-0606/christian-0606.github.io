@@ -1,0 +1,29 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  projects: Project[];
+}
+
+const { projects } = Astro.props;
+---
+
+<ul class="grid" role="list">
+  {projects.map((p, i) => (
+    <li><ProjectCard project={p} index={i} /></li>
+  ))}
+</ul>
+
+<style>
+  /* auto-fit drops empty columns, so one project fills the row (and its card goes wide),
+     two share it, three make three columns. */
+  .grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+    gap: var(--space-7);
+  }
+  .grid > li { min-width: 0; }
+</style>

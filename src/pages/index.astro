@@ -2,7 +2,11 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import Button from "../components/Button.astro";
 import Chip from "../components/Chip.astro";
+import ProjectGrid from "../components/ProjectGrid.astro";
 import { site } from "../data/site";
+import { projects } from "../data/projects";
+
+const featured = projects.slice(0, 3);
 
 // The last word of the name gets the lime highlighter swipe.
 const words = site.name.split(" ");
@@ -33,6 +37,14 @@ const currently = [
       </div>
     </div>
   </section>
+
+  {featured.length > 0 && (
+    <section class="featured" aria-labelledby="featured-heading">
+      <h2 id="featured-heading">{site.home.featuredHeading}</h2>
+      <ProjectGrid projects={featured} />
+      <p class="see-all"><a href="/projects/">{site.home.seeAllProjects}</a></p>
+    </section>
+  )}
 
   <section class="currently" aria-labelledby="currently-heading">
     <h2 id="currently-heading">{site.home.currentlyHeading}</h2>
@@ -138,6 +150,26 @@ const currently = [
     background-color: var(--color-highlight);
     border-radius: var(--radius-md);
     transform: rotate(14deg);
+  }
+
+  /* Featured projects */
+  .featured {
+    max-width: var(--container);
+    margin: 0 auto var(--space-section);
+    padding: 0 var(--gutter);
+  }
+  .featured h2 {
+    margin-bottom: var(--space-6);
+    font-size: var(--step-3);
+  }
+  .see-all {
+    margin-top: var(--space-6);
+    font-weight: 700;
+  }
+  .see-all a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-8);
   }
 
   /* Currently strip */

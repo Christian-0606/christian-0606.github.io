@@ -488,12 +488,12 @@ Each task is small and ends in a **working, committed** state. Do them in order.
 - [x] 4.6 Responsive pass on every page at 1440, 1024, 768, 480, and 320.
 
 ### Phase 5: Projects
-- [ ] 5.1 `src/data/projects.ts` with the `Project` type (§7.3) and 1–3 real entries.
-- [ ] 5.2 `PatternCard`: the CSS-only colored block for projects without an image.
-- [ ] 5.3 `ProjectCard` and `ProjectGrid`, with container queries.
-- [ ] 5.4 Featured strip on Home (the first 3 entries).
-- [ ] 5.5 Empty state on the Projects page.
-- [ ] 5.6 *(Nice-to-have)* language filter chips.
+- [x] 5.1 `src/data/projects.ts` with the `Project` type (§7.3) and 1–3 real entries.
+- [x] 5.2 `PatternCard`: the CSS-only colored block for projects without an image.
+- [x] 5.3 `ProjectCard` and `ProjectGrid`, with container queries.
+- [x] 5.4 Featured strip on Home (the first 3 entries).
+- [x] 5.5 Empty state on the Projects page.
+- [ ] 5.6 *(Nice-to-have, deferred)* language filter chips. Skipped: with one project it adds nothing. Revisit when there are enough projects.
 
 ### Phase 6: Motion and delight
 - [ ] 6.1 Hero intro sequence (CSS keyframes, small JS gate, once per session, `.js` only).
@@ -599,6 +599,7 @@ Three short sessions, each with **5–8 questions**, asked one or two at a time:
 ---
 
 ## 12. Changelog
+- **v0.10, 2026-12-19:** Tasks 5.1-5.5 done; 5.6 (language filter chips) **deferred** because one project makes a filter pointless. `projects.ts` has one real entry, Personal website (repo, live link, tags Astro / TypeScript / CSS, no image). `PatternCard` is a CSS-only color block with a sticker circle holding the project's first letter and a tilted square; the color rotates through primary / accent / highlight. `ProjectCard` is its own container (`container-type: inline-size`): stacked in a narrow slot, picture-left / text-right once its slot is 40rem wide. `ProjectGrid` uses `auto-fit` columns (new token `--card-min`: 22rem), so one project fills the row, two share it, three make three columns; this is what keeps the Home strip looking intentional with a single project. Links read "Code for <title>" and "Live for <title>" (`Live` only when set). Hover lift is inside `(hover: hover) and (pointer: fine)`, touch gets an `:active` press. Home has a Featured projects strip (first 3, plus "See all projects ->") placed before Currently, hidden if the list is empty. Projects page empty state: dashed box, a `[PLACEHOLDER]` message in `site.ts` and a GitHub profile button (tested by emptying the list, then restored). Checked Home and Projects in light and dark at 1440, 768 and 320: no sideways overflow, no console errors, both card links go to the right addresses.
 - **v0.9, 2026-12-16:** Tasks 4.4–4.6 done. Contact page: mailto button, visible email, `copy-email.ts` copy button with a "Copied!" message in an `aria-live` region (hidden under `.no-js`), socials, reply note; all words in `site.ts` (`contact`). While the email is a placeholder, the mailto and copy buttons render disabled (dashed outline) and nothing links to or copies a fake address; with a real email they turn on automatically (tested with a temporary address, then reverted). `Button` gained a `disabled` state. Projects page: intro plus 3 hardcoded sample cards (colored block, title, blurb, up to 3 tags, "Code"/"Live" shown as plain text until a real link is set, with names like "Code for <title>"); Phase 5 replaces them. Responsive pass at 1440/1024/768/480/320 in light and dark on all five pages: no sideways overflow, no console errors (the 404 page only logs its own 404 status), every button and link at least 44px tall. Fixes: header wrapped at 320px (smaller wordmark and gaps at 480px and below), footer "Astro" link was 36px tall, hero coral shape overlapped the name at 480px and below (hidden there), "Rivas" now sits flush left when it wraps.
 - **v0.8, 2026-12-16:** Tasks 4.1–4.3 done. `site.ts` now holds all Home/About copy slots (`home`, `about`) on top of the §7.4 fields; timeline and "Beyond code" are empty and `resume` is false, so those About sections and the résumé link are hidden (checked in the built HTML). New shared `Button` (primary / secondary / highlight) and `Chip` components. Home: static hero (lime swipe on the last word of the name, sticker tagline, static decorative shapes), Currently strip, contact band. About: photo slot with a CSS-only frame until a photo is set, bio, quick facts, grouped skill chips, optional timeline / beyond code / résumé (résumé needs `resume: true` and `public/resume.pdf`). Checked light and dark at desktop and phone width.
 - **v0.7, 2026-12-16:** Phase 3 done. `deploy.yml` written per §8.2 with versions from the Astro guide: `actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`. Push run and manual "Run workflow" run both succeeded. Live site loads; `/nope` serves the 404 page with a real 404 status.

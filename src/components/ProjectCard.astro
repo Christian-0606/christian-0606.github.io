@@ -1,0 +1,142 @@
+---
+import { Image } from "astro:assets";
+import Chip from "./Chip.astro";
+import PatternCard from "./PatternCard.astro";
+import type { Project } from "../data/projects";
+
+interface Props {
+  project: Project;
+  /** Position in the list, used to rotate the block color. */
+  index?: number;
+}
+
+const { project, index = 0 } = Astro.props;
+const variants = ["primary", "accent", "highlight"] as const;
+const variant = variants[index % variants.length];
+const tags = (project.tags ?? []).slice(0, 3);
+---
+
+<div class="slot">
+  <article class="card">
+    <div class="media">
+      {project.image ? (
+        <Image src={project.image} alt={project.imageAlt} widths={[400, 800]} sizes="(min-width: 40rem) 50vw, 100vw" loading="lazy" />
+      ) : (
+        <PatternCard title={project.title} variant={variant} />
+      )}
+    </div>
+    <div class="body">
+      <h3>{project.title}</h3>
+      <p class="blurb">{project.blurb}</p>
+      {tags.length > 0 && (
+        <ul class="tags" role="list">
+          {tags.map((t) => <li><Chip>{t}</Chip></li>)}
+        </ul>
+      )}
+      <p class="links">
+        <a href={project.repo}>Code<span class="visually-hidden"> for {project.title}</span><span aria-hidden="true"> ↗</span></a>
+        {project.live && (
+          <a href={project.live}>Live<span class="visually-hidden"> for {project.title}</span><span aria-hidden="true"> ↗</span></a>
+        )}
+      </p>
+    </div>
+  </article>
+</div>
+
+<style>
+  /* The slot is the container: the card adapts to the space it is given, not the viewport. */
+  .slot {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition:
+      transform var(--dur-base) var(--ease-out),
+      box-shadow var(--dur-base) var(--ease-out);
+  }
+
+  .media {
+    aspect-ratio: 16 / 9;
+    border-bottom: var(--border-width) solid var(--color-border);
+  }
+  .media :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+    flex: 1;
+    padding: var(--space-5);
+  }
+  h3 { font-size: var(--step-2); overflow-wrap: anywhere; }
+  .blurb { overflow-wrap: anywhere; }
+
+  .tags {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    font-weight: 700;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--space-8);
+  }
+
+  /* Wide slot: picture on the left, text on the right */
+  @container (min-width: 40rem) {
+    .card {
+      flex-direction: row;
+    }
+    .media {
+      flex: 0 0 40%;
+      aspect-ratio: auto;
+      border-bottom: 0;
+      border-right: var(--border-width) solid var(--color-border);
+    }
+    .body {
+      justify-content: center;
+      padding: var(--space-7);
+    }
+    .links { margin-top: var(--space-3); }
+  }
+
+  /* Touch: press feedback */
+  .card:active {
+    transform: translate(var(--space-1), var(--space-1));
+    box-shadow: none;
+  }
+
+  /* Mouse: lift. Focus inside the card gets the same lift. */
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover,
+    .card:focus-within {
+      transform: translate(calc(var(--space-1) * -1), calc(var(--space-1) * -1));
+      box-shadow: var(--shadow-card-hover);
+    }
+  }
+</style>
